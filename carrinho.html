@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrinho de Compras - ShopEasy</title>
+  <meta name="description" content="Revise seus itens, aplique cupons de desconto e finalize sua compra na ShopEasy.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/carrinho.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Pular para o conteúdo</a>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-content">
+      <div class="logo">ShopEasy</div>
+      <nav class="nav-main" aria-label="Navegação principal">
+        <div class="nav-left">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="carrinho.html" class="nav-link cart-btn" aria-label="Ver carrinho de compras">
+            🛒 <span id="cart-count" aria-live="polite">0</span>
+          </a>
+          <a href="login.html" class="nav-link" id="login-link">Login</a>
+        </div>
+        <div class="nav-right">
+          <button id="theme-toggle" class="theme-btn" title="Alternar tema" aria-label="Alternar tema claro/escuro">🌙</button>
+          <label for="color-picker" class="sr-only">Escolher cor do tema</label>
+          <input type="color" id="color-picker" class="color-picker" title="Escolha a cor do tema" />
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Trilha de navegação">
+        <a href="index.html">Home</a> &gt; Carrinho
+      </nav>
+
+      <section class="cart-section">
+        <h1>Meu Carrinho</h1>
+        <div class="cart-content">
+          <!-- Itens do carrinho -->
+          <div class="cart-items" id="cart-items" aria-label="Itens do carrinho">
+            <!-- Inserido via JS -->
+          </div>
+
+          <!-- Resumo -->
+          <aside class="cart-summary">
+            <h2>Resumo do Pedido</h2>
+
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="subtotal">R$ 0,00</span>
+            </div>
+            <div class="summary-row">
+              <span>Frete</span>
+              <span id="shipping">R$ 0,00</span>
+            </div>
+            <div class="summary-row discount" id="discount-row" style="display: none;">
+              <span>Desconto</span>
+              <span id="discount">-R$ 0,00</span>
+            </div>
+            <div class="summary-row total">
+              <span>Total</span>
+              <span id="total">R$ 0,00</span>
+            </div>
+
+            <div class="coupon-section">
+              <label for="coupon-input" class="sr-only">Código do cupom</label>
+              <input type="text" id="coupon-input" placeholder="Código do cupom">
+              <button type="button" class="btn-coupon" id="apply-coupon">Aplicar</button>
+            </div>
+
+            <button type="button" class="btn-checkout">Finalizar Compra</button>
+            <a href="index.html" class="btn-continue">Continuar Comprando</a>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2025 ShopEasy - Seu marketplace de confiança</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/carrinho.js"></script>
+  <script src="js/theme.js"></script>
+</body>
+</html>

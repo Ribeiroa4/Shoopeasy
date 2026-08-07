@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - ShopEasy</title>
+  <meta name="description" content="Entre ou crie sua conta na ShopEasy para acompanhar pedidos e favoritos.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Pular para o conteúdo</a>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-content">
+      <div class="logo">ShopEasy</div>
+      <nav class="nav-main" aria-label="Navegação principal">
+        <div class="nav-left">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="carrinho.html" class="nav-link cart-btn" aria-label="Ver carrinho de compras">
+            🛒 <span id="cart-count" aria-live="polite">0</span>
+          </a>
+          <a href="login.html" class="nav-link" id="login-link">Login</a>
+        </div>
+        <div class="nav-right">
+          <button id="theme-toggle" class="theme-btn" title="Alternar tema" aria-label="Alternar tema claro/escuro">🌙</button>
+          <label for="color-picker" class="sr-only">Escolher cor do tema</label>
+          <input type="color" id="color-picker" class="color-picker" title="Escolha a cor do tema" />
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="container login-container">
+
+      <div class="login-wrapper">
+        <!-- Abas -->
+        <div class="login-tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="login" role="tab" aria-selected="true">Entrar</button>
+          <button type="button" class="tab-btn" data-tab="registro" role="tab" aria-selected="false">Criar Conta</button>
+        </div>
+
+        <!-- Formulário de Login -->
+        <form id="login-form" class="login-form active" novalidate>
+          <h2>Bem-vindo de volta</h2>
+          <p class="form-subtitle">Entre com sua conta para continuar</p>
+
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" placeholder="seu@email.com" autocomplete="email">
+            <span class="error-message" id="login-email-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="login-password">Senha</label>
+            <div class="password-group">
+              <input type="password" id="login-password" placeholder="Sua senha" autocomplete="current-password">
+              <button type="button" class="toggle-password" data-target="login-password" aria-label="Mostrar senha">👁️</button>
+            </div>
+            <span class="error-message" id="login-password-error"></span>
+          </div>
+
+          <div class="form-group checkbox">
+            <input type="checkbox" id="remember-me">
+            <label for="remember-me">Lembrar de mim</label>
+            <button type="button" class="link-btn" id="show-forgot-password" style="margin-left: auto;">Esqueceu a senha?</button>
+          </div>
+
+          <button type="submit" class="btn-submit">Entrar</button>
+
+          <div class="form-divider">ou</div>
+
+          <button type="button" class="btn-social google">🔵 Continuar com Google</button>
+          <button type="button" class="btn-social facebook">🔷 Continuar com Facebook</button>
+
+          <p class="form-footer">Conta de teste: joao@example.com / Teste123</p>
+        </form>
+
+        <!-- Formulário de Registro -->
+        <form id="registro-form" class="login-form" novalidate>
+          <h2>Criar sua conta</h2>
+          <p class="form-subtitle">Preencha os dados para se cadastrar</p>
+
+          <div class="form-group">
+            <label for="registro-nome">Nome completo</label>
+            <input type="text" id="registro-nome" placeholder="Seu nome" autocomplete="name">
+            <span class="error-message" id="registro-nome-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="registro-email">Email</label>
+            <input type="email" id="registro-email" placeholder="seu@email.com" autocomplete="email">
+            <span class="error-message" id="registro-email-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="registro-telefone">Telefone</label>
+            <input type="tel" id="registro-telefone" placeholder="+55 11 91234-5678" autocomplete="tel">
+          </div>
+
+          <div class="form-group">
+            <label for="registro-password">Senha</label>
+            <div class="password-group">
+              <input type="password" id="registro-password" placeholder="Crie uma senha" autocomplete="new-password">
+              <button type="button" class="toggle-password" data-target="registro-password" aria-label="Mostrar senha">👁️</button>
+            </div>
+            <span class="password-hint">Mínimo 8 caracteres, com maiúscula, minúscula e número</span>
+            <span class="error-message" id="registro-password-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="registro-confirm-password">Confirmar senha</label>
+            <div class="password-group">
+              <input type="password" id="registro-confirm-password" placeholder="Repita a senha" autocomplete="new-password">
+              <button type="button" class="toggle-password" data-target="registro-confirm-password" aria-label="Mostrar senha">👁️</button>
+            </div>
+            <span class="error-message" id="registro-confirm-password-error"></span>
+          </div>
+
+          <div class="form-group checkbox">
+            <input type="checkbox" id="newsletter">
+            <label for="newsletter">Quero receber novidades por email</label>
+          </div>
+
+          <div class="form-group checkbox">
+            <input type="checkbox" id="terms-agree">
+            <label for="terms-agree">
+              Concordo com os
+              <button type="button" class="link-btn" id="show-terms">Termos de Serviço</button>
+              e
+              <button type="button" class="link-btn" id="show-privacy">Política de Privacidade</button>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-submit">Criar Conta</button>
+        </form>
+
+        <!-- Formulário de Recuperação de Senha -->
+        <form id="forgot-password-form" class="login-form" novalidate>
+          <h2>Recuperar senha</h2>
+          <p class="form-subtitle">Enviaremos um link de recuperação para seu email</p>
+
+          <div class="form-group">
+            <label for="forgot-email">Email</label>
+            <input type="email" id="forgot-email" placeholder="seu@email.com" autocomplete="email">
+            <span class="error-message" id="forgot-email-error"></span>
+          </div>
+
+          <button type="submit" class="btn-submit">Enviar Link</button>
+          <button type="button" class="link-btn" id="back-to-login" style="margin-top: 15px;">← Voltar ao login</button>
+        </form>
+      </div>
+
+      <!-- Painel informativo -->
+      <div class="login-info">
+        <div class="info-card">
+          <h3>📚 Milhares de livros</h3>
+          <p>Literatura, autoajuda e finanças, tudo em um só lugar.</p>
+        </div>
+        <div class="info-card">
+          <h3>🚚 Frete grátis</h3>
+          <p>Em compras acima de R$ 100 para todo o Brasil.</p>
+        </div>
+        <div class="info-card">
+          <h3>❤️ Favoritos e histórico</h3>
+          <p>Salve seus livros preferidos e acompanhe seus pedidos.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2025 ShopEasy - Seu marketplace de confiança</p>
+    </div>
+  </footer>
+
+  <!-- Modal Termos de Serviço -->
+  <div class="modal" id="terms-modal">
+    <div class="modal-content">
+      <button type="button" class="modal-close" aria-label="Fechar">&times;</button>
+      <h2>Termos de Serviço</h2>
+      <div class="modal-body">
+        <h3>1. Aceitação dos termos</h3>
+        <p>Ao criar uma conta na ShopEasy, você concorda com estes termos de uso.</p>
+        <h3>2. Uso da plataforma</h3>
+        <p>Os serviços devem ser usados apenas para fins lícitos de compra de livros.</p>
+        <h3>3. Conta do usuário</h3>
+        <p>Você é responsável por manter a confidencialidade de sua senha.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Política de Privacidade -->
+  <div class="modal" id="privacy-modal">
+    <div class="modal-content">
+      <button type="button" class="modal-close" aria-label="Fechar">&times;</button>
+      <h2>Política de Privacidade</h2>
+      <div class="modal-body">
+        <h3>1. Dados coletados</h3>
+        <p>Coletamos nome, email e telefone apenas para gerenciar sua conta.</p>
+        <h3>2. Uso dos dados</h3>
+        <p>Seus dados não são compartilhados com terceiros sem consentimento.</p>
+        <h3>3. Armazenamento</h3>
+        <p>Neste protótipo, os dados são salvos localmente no seu navegador.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/login.js"></script>
+  <script src="js/theme.js"></script>
+</body>
+</html>

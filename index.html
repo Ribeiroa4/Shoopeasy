@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopEasy - Sua livraria online</title>
+  <meta name="description" content="ShopEasy: encontre os melhores livros de literatura, autoajuda e finanças com os melhores preços.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Pular para o conteúdo</a>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-content">
+      <div class="logo">ShopEasy</div>
+      <nav class="nav-main" aria-label="Navegação principal">
+        <div class="nav-left">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="carrinho.html" class="nav-link cart-btn" aria-label="Ver carrinho de compras">
+            🛒 <span id="cart-count" aria-live="polite">0</span>
+          </a>
+          <a href="login.html" class="nav-link" id="login-link">Login</a>
+        </div>
+
+        <div class="nav-right">
+          <!-- Campo de busca -->
+          <div class="search-box" role="search">
+            <label for="search" class="sr-only">Buscar livros</label>
+            <input type="text" id="search" placeholder="Buscar livros..." />
+            <button type="button" class="btn-search" aria-label="Buscar">🔍</button>
+          </div>
+
+          <!-- Dropdown de categorias -->
+          <label for="category-filter" class="sr-only">Filtrar por categoria</label>
+          <select id="category-filter" class="category-select">
+            <option value="">Todas as categorias</option>
+            <option value="Literatura">Literatura</option>
+            <option value="Autoajuda">Autoajuda</option>
+            <option value="Finanças">Finanças</option>
+          </select>
+
+          <!-- Tema e cor -->
+          <button id="theme-toggle" class="theme-btn" title="Alternar tema" aria-label="Alternar tema claro/escuro">🌙</button>
+          <label for="color-picker" class="sr-only">Escolher cor do tema</label>
+          <input type="color" id="color-picker" class="color-picker" title="Escolha a cor do tema" />
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="banner">
+    <div class="container">
+      <h2>Bem-vindo à ShopEasy</h2>
+      <p>Encontre os melhores livros para todos os gostos e idades.</p>
+    </div>
+  </section>
+
+  <!-- Produtos -->
+  <main id="main-content">
+    <section class="products container" id="products-grid" aria-label="Lista de produtos">
+      <!-- Produtos serão inseridos via JS -->
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2025 ShopEasy - Seu marketplace de confiança</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/theme.js"></script>
+</body>
+</html>
